@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Shenqeer Live</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.ticker {
+  width: 100%;
+  box-sizing: border-box;
+  background: #020917;
+  color: #E3C27D;
+  border-top: 2px solid #E3C27D;
+  border-bottom: 2px solid #E3C27D;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: Arial, Tahoma, sans-serif;
+  font-size: 28px;
+  font-weight: bold;
+}
+.message {
+  display: inline-block;
+  direction: rtl;
+  white-space: nowrap;
+  animation: ticker 19s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+</style>
+</head>
+<body>
+<div class="ticker">
+<div class="message">
+📌 قناة الإذاعي محمود شنقير للحفلات والمناسبات الدينية والإجتماعية والترفيهية <bdi>01018528742</bdi>
+</div>
+</div>
+</body>
+</html>
