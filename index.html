@@ -9,40 +9,57 @@
 html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  height: 100%;
   background: transparent;
   overflow: hidden;
 }
-.ticker {
+#ticker {
+  position: relative;
   width: 100%;
+  height: 48px;
   box-sizing: border-box;
   background: #020917;
-  color: #E3C27D;
   border-top: 2px solid #E3C27D;
   border-bottom: 2px solid #E3C27D;
-  padding: 10px 0;
   overflow: hidden;
-  white-space: nowrap;
+}
+#message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 44px;
+  color: #E3C27D;
   font-family: Arial, Tahoma, sans-serif;
   font-size: 28px;
   font-weight: bold;
-}
-.message {
-  display: inline-block;
-  direction: rtl;
   white-space: nowrap;
-  animation: ticker 19s linear infinite;
-}
-@keyframes ticker {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100vw); }
+  direction: rtl;
 }
 </style>
 </head>
 <body>
-<div class="ticker">
-<div class="message">
-📌 قناة الإذاعي محمود شنقير للحفلات والمناسبات الدينية والإجتماعية والترفيهية <bdi>01018528742</bdi>
+<div id="ticker">
+<div id="message">📌 قناة الإذاعي محمود شنقير للحفلات والمناسبات الدينية والإجتماعية والترفيهية ـــ للتواصل والحجز 01018528742</div>
 </div>
-</div>
+<script>
+var ticker = document.getElementById("ticker");
+var message = document.getElementById("message");
+var x = -message.offsetWidth;
+var last = Date.now();
+
+setInterval(function () {
+  var now = Date.now();
+  var dt = Math.min(now - last, 100);
+  last = now;
+  x += 0.065 * dt;
+
+  if (x > ticker.clientWidth) {
+    x = -message.offsetWidth;
+  }
+
+  message.style.left = x + "px";
+}, 20);
+</script>
 </body>
 </html>
