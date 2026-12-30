@@ -1,4 +1,85 @@
+ 
 <!DOCTYPE html>
-<html lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden}.bar{position:fixed;bottom:0;left:0;width:100%;height:64px;background:#071426;border-top:3px solid #D4AF37;border-bottom:3px solid #D4AF37;overflow:hidden;color:#F4D477;font:bold 44px Tahoma,Arial,sans-serif}.ticker{position:absolute;top:50%;white-space:nowrap;direction:rtl;transform:translateY(-50%);will-change:left;line-height:1.1}
-</style></head><body><div class="bar"><div class="ticker">📌قناة الإذاعى محمود شنقير للحفلات والمناسبات الدينية والإجتماعية والترفيهية. للتواصل والحجز    📱   <bdi dir="ltr">01018528742</bdi></div></div><script>const bar=document.querySelector('.bar'),t=document.querySelector('.ticker');let x=-t.offsetWidth,last,hiddenUntil=0;t.style.left=x+'px';function tick(now){if(hiddenUntil){if(now>=hiddenUntil){hiddenUntil=0;x=-t.offsetWidth;t.style.left=x+'px';bar.style.visibility='visible';}last=now;}else{if(last!==undefined)x+=Math.min(now-last,100)*0.09;last=now;if(x>=bar.clientWidth){bar.style.visibility='hidden';hiddenUntil=now+5000;}else{t.style.left=x+'px';}}requestAnimationFrame(tick)}requestAnimationFrame(tick);</script></body></html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  background: #071426;
+  border-top: 3px solid #D4AF37;
+  border-bottom: 3px solid #D4AF37;
+  overflow: hidden;
+  color: #F4D477;
+  font: bold 44px Tahoma, Arial, sans-serif;
+  visibility: hidden;
+}
+.ticker {
+  position: absolute;
+  top: 50%;
+  width: max-content;
+  white-space: nowrap;
+  direction: rtl;
+  transform: translateY(-50%);
+  will-change: left;
+  line-height: 1.1;
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="ticker">📌قناة الإذاعى محمود شنقير للحفلات والمناسبات الدينية والإجتماعية والترفيهية. للتواصل والحجز📱<bdi dir="ltr">01018528742</bdi></div>
+</div>
+
+<script>
+const bar = document.querySelector('.bar');
+const t = document.querySelector('.ticker');
+
+const speed = 90;
+const pause = 5000;
+let start = null;
+
+function tick(now) {
+  if (start === null) start = now;
+
+  const textWidth = t.getBoundingClientRect().width;
+  const screenWidth = bar.clientWidth;
+  const duration = (textWidth + screenWidth) / speed * 1000;
+  const elapsed = (now - start) % (duration + pause);
+
+  if (elapsed < duration) {
+    const x = -textWidth + elapsed * speed / 1000;
+    t.style.left = x + 'px';
+
+    bar.style.visibility =
+      x + textWidth > 0 && x < screenWidth
+      ? 'visible' : 'hidden';
+  } else {
+    bar.style.visibility = 'hidden';
+  }
+
+  requestAnimationFrame(tick);
+}
+
+requestAnimationFrame(tick);
+</script>
+
+</body>
+</html>
